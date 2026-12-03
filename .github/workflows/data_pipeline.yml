@@ -60,8 +60,23 @@ on:
   # 履歴の実開始時刻・所要時間を再確認のうえ、開始時刻をさらに前倒しするか、外部の
   # 呼び出しサービス（例：外部cron経由でのrepository_dispatch等、より時刻精度の高い
   # トリガー方式）への切り替えを検討する。
+  #
+  # 2026-12-02追記（分の調整、高負荷時間帯の回避）：GitHub公式ドキュメント
+  # （Events that trigger workflows、schedule節）に「high load times include the
+  # start of every hour」「If the load is sufficiently high enough, some queued
+  # jobs may be dropped」と明記されている。本ワークフローのcronは分が"0"（毎時
+  # ちょうど0分）であり、GitHub全体で最も混雑する瞬間に予約していたことになる。
+  # 実測でも11/25〜12/1の7回中、cron指定時刻（01:00 JST）から実際の起動までの
+  # 遅延が6.5時間〜14.6時間と大きくブレており（12/1分は14.6時間遅延し、Layer5側の
+  # 1日3回のチェック枠（6:30・10:30・14:30 JST）いずれにも間に合わなかった）、
+  # この「毎時0分」が主要因の一つと考えられる。対策として、分を5の倍数でもない
+  # 値（23分）へずらし、他の多くのワークフローが使いがちなキリの良い時刻との
+  # 競合を減らす。なお、これは遅延を緩和する対策であり根絶するものではない
+  # （GitHub Actionsのscheduledトリガーは引き続きベストエフォート）。効果が
+  # 不十分な場合は、Layer5側のチェック枠拡大や、外部cron経由でのrepository_dispatch
+  # 等への切り替えを別途検討する。
   schedule:
-    - cron: "0 16 * * *"
+    - cron: "23 16 * * *"
 
 jobs:
   phase0-smoke-test:
