@@ -51,7 +51,16 @@ class GeminiStructurer(NewsStructurer):
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=self._api_key)
+        # 2026-12-17追加：Layer1の全Repository（J-Quants/Alpha Vantage/Twelve Data/FMP/
+        # FRED/NewsAPI/GDELT）はいずれもrequestsのtimeoutを明示指定しているが、本メソッド
+        # にはタイムアウト指定が無く、SDK(google-genai)のデフォルト挙動任せになっていた。
+        # 2026-12-08のrun #179で、この呼び出しが例外を発生させずにブロックし続け、ジョブ
+        # 全体がデフォルトの6時間ジョブタイムアウトまでハングする事象が発生したため、
+        # 他Repositoryと同じ30秒（ミリ秒指定）のタイムアウトを明示する。
+        client = genai.Client(
+            api_key=self._api_key,
+            http_options=types.HttpOptions(timeout=30_000),
+        )
         response = client.models.generate_content(
             model=self._model,
             contents=prompt,
