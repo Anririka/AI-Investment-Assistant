@@ -75,12 +75,39 @@ on:
   # （GitHub Actionsのscheduledトリガーは引き続きベストエフォート）。効果が
   # 不十分な場合は、Layer5側のチェック枠拡大や、外部cron経由でのrepository_dispatch
   # 等への切り替えを別途検討する。
-  schedule:
-    - cron: "23 16 * * *"
+  #
+  # 2026-12-17追記（scheduleトリガー廃止、外部トリガーへ全面移行）：上記「分を23分へ
+  # ずらす」対策を適用した後も、GitHub Actions内部のscheduledトリガーは依然として
+  # 不安定だった（適用後も実測で最大16.6時間の遅延を観測）。そのため、外部スケジューラ
+  # （cron-job.org）からGitHubのREST API（POST /repos/{owner}/{repo}/actions/workflows/
+  # data_pipeline.yml/dispatches、本ワークフローが元々持つ上記のworkflow_dispatch
+  # トリガーをそのまま利用）を毎日JST 01:10に呼び出す方式へ移行し、2026-12-06〜12-16の
+  # 実測で毎日遅延ゼロでの起動を確認した（唯一の例外である12/8のrun #179は、起動自体は
+  # 定刻通りだったが、ニュース記事のLLM構造化呼び出し(Gemini)にタイムアウトが設定
+  # されていなかったことによるジョブ内ハングであり、トリガー方式とは別問題。対応として
+  # 下記のtimeout-minutesを追加し、Gemini呼び出し自体のタイムアウト追加は別PRで対応する）。
+  # この移行に伴い、本ワークフロー内部のscheduleトリガー（直前まで"23 16 * * *"）は
+  # 廃止する。以後、cron-job.org側の設定・実行履歴が唯一のスケジュール管理箇所となる。
+
+concurrency:
+  # 2026-12-17追加：外部トリガー(cron-job.org)・手動実行(workflow_dispatch)・
+  # （廃止前の）内部scheduleが近接して同時に起動するケースが実際に発生していた
+  # （12/4、手動実行run #171と内部schedule run #172が約68分差で連続実行）。データ自体は
+  # Google Drive側の永続化ロジックが古い方を`_supersededT...`にリネームするため実害は
+  # なかったが、重複実行によるAPI呼び出しの無駄・ログの混乱を避けるため、同一ワーク
+  # フロー内での重複起動を防止する（tracking_pipeline.ymlと同じ方針）。
+  group: data-pipeline
+  cancel-in-progress: false
 
 jobs:
   phase0-smoke-test:
     runs-on: ubuntu-latest
+    # 2026-12-17追加：12/8のrun #179が、ニュース記事のLLM構造化呼び出し(Gemini)の
+    # タイムアウト未設定により、デフォルトのジョブタイムアウト(6時間)いっぱいまで
+    # ハングした（本来の所要時間は直近の成功run実測で1時間16分〜1時間27分程度）。
+    # 同様の未知のハングが再発した場合でも同日中に気づけるよう、実測の最大所要時間
+    # （約87分）に安全マージンを確保した120分でジョブ全体を打ち切る。
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v6
