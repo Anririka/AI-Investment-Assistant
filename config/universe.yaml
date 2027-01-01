@@ -32,6 +32,21 @@
 # S&P500：追加 FDXF・MRVL・FLEX・HONA・FERG・RDDT・BE・ILMN・P、
 #         除外 EPAM・POOL・CPB・CAG・EA・AVB・TAP・TTD・BLDR
 #         （S&P Dow Jones Indices 公式発表、2026-06-02〜2026-09-21に順次有効）
+#
+# 2027-01-01追補：四半期定期確認（Wikipedia「List of S&P 500 companies」・
+# stockanalysis.com等の複数独立情報源、indexes.nikkei.co.jp公式ページで突合）。
+# 日経225：差分なし（225銘柄とも一致、対応不要）。
+# S&P500：下記7件の入替を反映（503銘柄のまま変動なし）。
+#   追加 VYLR(Vylor)・TWLO(Twilio)・OKTA(Okta)・SN(SharkNinja)・
+#        RKT(Rocket Companies)・LNG(Cheniere Energy)・ROIV(Roivant Sciences)
+#   除外 CTVA(コルテバ)・WBD(ワーナー・ブラザース・ディスカバリー)・
+#        KVUE(ケンビュー)・AES(AESコーポレーション)・TECH(バイオ・テクネ)・
+#        ARE(アレクサンドリア・リアルエステート)・MOS(モザイク)
+#   （S&P Dow Jones Indices 公式発表、2026-10-01〜2026-12-21に順次有効）
+# また、指数入替ではなく既存銘柄のティッカー変更3件を反映（銘柄数に影響なし）：
+#   SATS→ECHO（イコーステラ、ティッカー変更）
+#   EQR→VMRK（エクイティ・レジデンシャル、AvalonBay吸収合併後Vivmark Residentialに改称）
+#   PSKY→SKYD（パラマウント・スカイダンス、Skydance Corporationに改称）
 
 japan_equity:
   index_name: "日経225（2026-10-01確認・更新、225銘柄）"
@@ -65,26 +80,26 @@ japan_equity:
   ]
 
 us_equity:
-  index_name: "S&P500（2026-10-01確認・更新、503銘柄、複数株式クラス込み）"
+  index_name: "S&P500（2027-01-01確認・更新、503銘柄、複数株式クラス込み）"
   stage1_shortlist_size: 20  # 第1段階スクリーニングで絞り込む件数（layer2_analysis/stage1_screener.py）
   min_market_cap: 10000000000       # 100億ドル
   min_avg_volume: 1000000
   tickers: [
-    "MMM", "AOS", "ABT", "ABBV", "ACN", "ADBE", "AMD", "AES", "AFL", "A", "APD", "ABNB",
-    "AKAM", "ALB", "ARE", "ALGN", "ALLE", "LNT", "ALL", "GOOGL", "GOOG", "MO", "AMZN", "AMCR",
+    "MMM", "AOS", "ABT", "ABBV", "ACN", "ADBE", "AMD", "AFL", "A", "APD", "ABNB",
+    "AKAM", "ALB", "ALGN", "ALLE", "LNT", "ALL", "GOOGL", "GOOG", "MO", "AMZN", "AMCR",
     "AEE", "AEP", "AXP", "AIG", "AMT", "AWK", "AMP", "AME", "AMGN", "APH", "ADI", "AON",
     "APA", "APO", "AAPL", "AMAT", "APP", "APTV", "ACGL", "ADM", "ARES", "ANET", "AJG", "AIZ",
     "T", "ATO", "ADSK", "ADP", "AZO", "AVY", "AXON", "BKR", "BALL", "BAC", "BAX", "BDX",
-    "BRK.B", "BBY", "TECH", "BIIB", "BLK", "BX", "XYZ", "BNY", "BA", "BKNG", "BSX", "BMY",
+    "BRK.B", "BBY", "BIIB", "BLK", "BX", "XYZ", "BNY", "BA", "BKNG", "BSX", "BMY",
     "AVGO", "BR", "BRO", "BF.B", "BG", "BXP", "CHRW", "CDNS", "CPT", "COF", "CAH", "CCL",
     "CARR", "CVNA", "CASY", "CAT", "CBOE", "CBRE", "CDW", "COR", "CNC", "CNP", "CF", "CRL",
     "SCHW", "CHTR", "CVX", "CMG", "CB", "CHD", "CIEN", "CI", "CINF", "CTAS", "CSCO", "C",
     "CFG", "CLX", "CME", "CMS", "KO", "CTSH", "COHR", "COIN", "CL", "CMCSA", "FIX", "COP",
-    "ED", "STZ", "CEG", "COO", "CPRT", "GLW", "CPAY", "CTVA", "CSGP", "COST", "CRH", "CRWD",
+    "ED", "STZ", "CEG", "COO", "CPRT", "GLW", "CPAY", "CSGP", "COST", "CRH", "CRWD",
     "CCI", "CSX", "CMI", "CVS", "DHR", "DRI", "DDOG", "DVA", "DECK", "DE", "DELL", "DAL",
     "DVN", "DXCM", "FANG", "DLR", "DG", "DLTR", "D", "DPZ", "DASH", "DOV", "DOW", "DHI",
-    "DTE", "DUK", "DD", "ETN", "EBAY", "SATS", "ECL", "EIX", "EW", "ELV", "EME", "EMR",
-    "ETR", "EOG", "EQT", "EFX", "EQIX", "EQR", "ERIE", "ESS", "EL", "EG", "EVRG", "ES",
+    "DTE", "DUK", "DD", "ETN", "EBAY", "ECHO", "ECL", "EIX", "EW", "ELV", "EME", "EMR",
+    "ETR", "EOG", "EQT", "EFX", "EQIX", "VMRK", "ERIE", "ESS", "EL", "EG", "EVRG", "ES",
     "EXC", "EXE", "EXPE", "EXPD", "EXR", "XOM", "FFIV", "FDS", "FICO", "FAST", "FRT", "FDX",
     "FIS", "FITB", "FSLR", "FE", "FISV", "F", "FTNT", "FTV", "FOXA", "FOX", "BEN", "FCX",
     "GRMN", "IT", "GE", "GEHC", "GEV", "GEN", "GNRC", "GD", "GIS", "GM", "GPC", "GILD",
@@ -92,14 +107,14 @@ us_equity:
     "HLT", "HD", "HON", "HRL", "HST", "HWM", "HPQ", "HUBB", "HUM", "HBAN", "HII", "IBM",
     "IEX", "IDXX", "ITW", "INCY", "IR", "PODD", "INTC", "IBKR", "ICE", "IFF", "IP", "INTU",
     "ISRG", "IVZ", "INVH", "IQV", "IRM", "JBHT", "JBL", "JKHY", "J", "JNJ", "JCI", "JPM",
-    "KVUE", "KDP", "KEY", "KEYS", "KMB", "KIM", "KMI", "KKR", "KLAC", "KHC", "KR", "LHX",
+    "KDP", "KEY", "KEYS", "KMB", "KIM", "KMI", "KKR", "KLAC", "KHC", "KR", "LHX",
     "LH", "LRCX", "LVS", "LDOS", "LEN", "LII", "LLY", "LIN", "LYV", "LMT", "L", "LOW",
     "LULU", "LITE", "LYB", "MTB", "MPC", "MAR", "MRSH", "MLM", "MAS", "MA", "MKC", "MCD",
     "MCK", "MDT", "MRK", "META", "MET", "MTD", "MGM", "MCHP", "MU", "MSFT", "MAA", "MRNA",
-    "MDLZ", "MPWR", "MNST", "MCO", "MS", "MOS", "MSI", "MSCI", "NDAQ", "NTAP", "NFLX", "NEM",
+    "MDLZ", "MPWR", "MNST", "MCO", "MS", "MSI", "MSCI", "NDAQ", "NTAP", "NFLX", "NEM",
     "NWSA", "NWS", "NEE", "NKE", "NI", "NDSN", "NSC", "NTRS", "NOC", "NCLH", "NRG", "NUE",
     "NVDA", "NVR", "NXPI", "ORLY", "OXY", "ODFL", "OMC", "ON", "OKE", "ORCL", "OTIS", "PCAR",
-    "PKG", "PLTR", "PANW", "PSKY", "PH", "PAYX", "PYPL", "PNR", "PEP", "PFE", "PCG", "PM",
+    "PKG", "PLTR", "PANW", "SKYD", "PH", "PAYX", "PYPL", "PNR", "PEP", "PFE", "PCG", "PM",
     "PSX", "PNW", "PNC", "PPG", "PPL", "PFG", "PG", "PGR", "PLD", "PRU", "PEG", "PTC",
     "PSA", "PHM", "PWR", "QCOM", "DGX", "Q", "RL", "RJF", "RTX", "O", "REG", "REGN",
     "RF", "RSG", "RMD", "RVTY", "HOOD", "ROK", "ROL", "ROP", "ROST", "RCL", "SPGI", "CRM",
@@ -109,7 +124,8 @@ us_equity:
     "TPL", "TXT", "TMO", "TJX", "TKO", "TSCO", "TT", "TDG", "TRV", "TRMB", "TFC", "TYL",
     "TSN", "USB", "UBER", "UDR", "ULTA", "UNP", "UAL", "UPS", "URI", "UNH", "UHS", "VLO",
     "VEEV", "VTR", "VLTO", "VRSN", "VRSK", "VZ", "VRTX", "VRT", "VTRS", "VICI", "V", "VST",
-    "VMC", "WRB", "GWW", "WAB", "WMT", "DIS", "WBD", "WM", "WAT", "WEC", "WFC", "WELL",
+    "VMC", "WRB", "GWW", "WAB", "WMT", "DIS", "WM", "WAT", "WEC", "WFC", "WELL",
     "WST", "WDC", "WY", "WSM", "WMB", "WTW", "WDAY", "WYNN", "XEL", "XYL", "YUM", "ZBRA",
     "ZBH", "ZTS", "FDXF", "MRVL", "FLEX", "HONA", "FERG", "RDDT", "BE", "ILMN", "P",
+    "VYLR", "TWLO", "OKTA", "SN", "RKT", "LNG", "ROIV",
   ]
